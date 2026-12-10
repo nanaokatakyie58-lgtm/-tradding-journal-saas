@@ -1,0 +1,1133 @@
+/* =========================================================
+   TRADING CALENDAR — PROFESSIONAL DARK DASHBOARD
+   ========================================================= */
+
+.trading-calendar {
+  --cal-bg: #101712;
+  --cal-surface: #151f18;
+  --cal-surface-hover: #1b2920;
+  --cal-border: #2a392f;
+  --cal-text: #edf3ee;
+  --cal-muted: #96a69a;
+  --cal-gold: #d3b16c;
+  --cal-green: #5cda98;
+  --cal-red: #f17c84;
+  --cal-yellow: #e8c66d;
+  --cal-blue: #8db7f3;
+
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 36px;
+  color: var(--cal-text);
+  font-family: inherit;
+}
+
+.trading-calendar *,
+.trading-calendar *::before,
+.trading-calendar *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.calendar-page-heading,
+.calendar-toolbar,
+.calendar-selection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.calendar-page-heading {
+  margin-bottom: 26px;
+}
+
+.calendar-page-heading > div,
+.calendar-toolbar > div,
+.calendar-selection-heading > div {
+  min-width: 0;
+}
+
+.calendar-page-heading h2 {
+  margin: 7px 0 8px;
+  color: var(--cal-text);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.calendar-page-heading p,
+.calendar-selection-heading p {
+  margin: 0;
+  color: var(--cal-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.calendar-eyebrow {
+  display: block;
+  color: var(--cal-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.calendar-today-button,
+.calendar-close-button,
+.calendar-secondary-button,
+.calendar-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 1px solid var(--cal-border);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.calendar-today-button,
+.calendar-secondary-button {
+  background: #1a271e;
+  color: var(--cal-text);
+}
+
+.calendar-primary-button {
+  border-color: var(--cal-gold);
+  background: var(--cal-gold);
+  color: #172018;
+}
+
+.calendar-close-button {
+  background: transparent;
+  color: var(--cal-text);
+}
+
+.calendar-month-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cal-border);
+  border-radius: 10px;
+  background: #1a271e;
+  color: var(--cal-text);
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-today-button:hover,
+  .calendar-secondary-button:hover,
+  .calendar-close-button:hover,
+  .calendar-primary-button:hover,
+  .calendar-month-controls button:hover {
+    transform: translateY(-1px);
+  }
+
+  .calendar-month-controls button:hover {
+    border-color: var(--cal-gold);
+    background: #253429;
+  }
+
+  .calendar-today-button:hover,
+  .calendar-secondary-button:hover {
+    border-color: #536a59;
+    background: #233328;
+  }
+
+  .calendar-primary-button:hover {
+    background: #e4c47f;
+  }
+}
+
+.calendar-today-button:focus-visible,
+.calendar-close-button:focus-visible,
+.calendar-secondary-button:focus-visible,
+.calendar-primary-button:focus-visible,
+.calendar-month-controls button:focus-visible,
+.calendar-day:focus-visible,
+.calendar-trade-card:focus-visible {
+  outline: 2px solid var(--cal-gold);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   MONTHLY PERFORMANCE CARDS
+   ========================================================= */
+
+.calendar-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.calendar-stat-card {
+  position: relative;
+  min-width: 0;
+  padding: 21px;
+  overflow: hidden;
+  border: 1px solid var(--cal-border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #19241c, #131c16);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.calendar-stat-card::before {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: #56685a;
+  content: "";
+  opacity: 0.7;
+}
+
+.calendar-stat-card > span {
+  display: block;
+  color: var(--cal-muted);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.calendar-stat-card strong {
+  display: block;
+  margin: 15px 0 9px;
+  color: var(--cal-text);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.calendar-stat-card small {
+  display: block;
+  color: var(--cal-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.calendar-positive {
+  color: var(--cal-green) !important;
+}
+
+.calendar-negative {
+  color: var(--cal-red) !important;
+}
+
+/* =========================================================
+   CALENDAR PANEL
+   ========================================================= */
+
+.calendar-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--cal-border);
+  border-radius: 16px;
+  background: var(--cal-surface);
+}
+
+.calendar-toolbar {
+  margin-bottom: 23px;
+}
+
+.calendar-toolbar h3,
+.calendar-selection-heading h3 {
+  margin: 7px 0 0;
+  color: var(--cal-text);
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+.calendar-month-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* =========================================================
+   LEGEND
+   ========================================================= */
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border: 1px solid #26352b;
+  border-radius: 10px;
+  background: #111a14;
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cal-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.legend-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.profit {
+  background: var(--cal-green);
+  box-shadow: 0 0 8px rgba(92, 218, 152, 0.2);
+}
+
+.legend-dot.loss {
+  background: var(--cal-red);
+}
+
+.legend-dot.breakeven {
+  background: var(--cal-yellow);
+}
+
+.legend-dot.pending {
+  background: var(--cal-blue);
+}
+
+.legend-dot.empty {
+  background: #66756a;
+}
+
+/* =========================================================
+   MONTH GRID
+   ========================================================= */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendar-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 11px 3px;
+  color: #a1b0a5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   INDIVIDUAL DAY CELLS
+   ========================================================= */
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 112px;
+  padding: 11px;
+  overflow: hidden;
+  border: 1px solid #2b3a30;
+  border-radius: 11px;
+  background: #19241c;
+  color: var(--cal-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.calendar-day-blank {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.calendar-day-profit {
+  border-color: rgba(92, 218, 152, 0.3);
+  background: linear-gradient(
+    150deg,
+    rgba(43, 128, 82, 0.2),
+    rgba(23, 42, 29, 0.94)
+  );
+}
+
+.calendar-day-loss {
+  border-color: rgba(241, 124, 132, 0.3);
+  background: linear-gradient(
+    150deg,
+    rgba(145, 48, 58, 0.2),
+    rgba(43, 26, 29, 0.94)
+  );
+}
+
+.calendar-day-breakeven {
+  border-color: rgba(232, 198, 109, 0.3);
+  background: linear-gradient(
+    150deg,
+    rgba(155, 119, 36, 0.17),
+    rgba(39, 34, 23, 0.94)
+  );
+}
+
+.calendar-day-pending {
+  border-color: rgba(141, 183, 243, 0.3);
+  background: linear-gradient(
+    150deg,
+    rgba(58, 94, 150, 0.17),
+    rgba(24, 34, 48, 0.94)
+  );
+}
+
+.calendar-day-today {
+  box-shadow: inset 0 0 0 1px var(--cal-gold);
+}
+
+.calendar-day-selected {
+  outline: 2px solid var(--cal-gold);
+  outline-offset: 1px;
+  border-color: var(--cal-gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-day:not(.calendar-day-blank):hover {
+    z-index: 1;
+    transform: translateY(-2px);
+    border-color: var(--cal-gold);
+    background-color: var(--cal-surface-hover);
+  }
+}
+
+.calendar-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+
+.calendar-day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  color: var(--cal-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.calendar-day-today .calendar-day-number {
+  background: var(--cal-gold);
+  color: #172018;
+}
+
+.calendar-trade-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border: 1px solid rgba(180, 199, 185, 0.14);
+  border-radius: 7px;
+  background: rgba(180, 199, 185, 0.09);
+  color: #dbe5dd;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.calendar-day-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin-top: 15px;
+}
+
+.calendar-day-content strong {
+  display: block;
+  color: var(--cal-text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.calendar-day-content span {
+  display: block;
+  color: var(--cal-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.calendar-no-trades {
+  margin-top: 22px;
+  color: #77877b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   CALENDAR FOOTER
+   ========================================================= */
+
+.calendar-footer-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cal-border);
+  color: var(--cal-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   SELECTED DAY PANEL
+   ========================================================= */
+
+.calendar-selection-panel {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--cal-border);
+  border-radius: 16px;
+  background: var(--cal-surface);
+}
+
+.calendar-selection-heading {
+  margin-bottom: 22px;
+}
+
+.calendar-empty-day {
+  padding: 42px 18px;
+  border: 1px dashed #3a4b3e;
+  border-radius: 12px;
+  background: rgba(11, 18, 13, 0.3);
+  text-align: center;
+}
+
+.calendar-empty-icon {
+  color: var(--cal-gold);
+  font-size: 30px;
+}
+
+.calendar-empty-day h4 {
+  margin: 13px 0 8px;
+  color: var(--cal-text);
+  font-size: 16px;
+}
+
+.calendar-empty-day p {
+  max-width: 360px;
+  margin: 0 auto;
+  color: var(--cal-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   SELECTED DAY SUMMARY
+   ========================================================= */
+
+.calendar-daily-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.calendar-daily-summary > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--cal-border);
+  border-radius: 11px;
+  background: #18231b;
+}
+
+.calendar-daily-summary span {
+  color: var(--cal-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.calendar-daily-summary strong {
+  color: var(--cal-text);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   TRADE CARDS
+   ========================================================= */
+
+.calendar-trade-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.calendar-trade-card {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--cal-border);
+  border-radius: 12px;
+  background: #19241c;
+  color: var(--cal-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-trade-card:hover {
+    transform: translateY(-2px);
+    border-color: #8d7850;
+    background: #1d2a21;
+  }
+}
+
+.calendar-trade-main,
+.calendar-trade-meta,
+.calendar-trade-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  min-width: 0;
+}
+
+.calendar-trade-main {
+  justify-content: space-between;
+}
+
+.calendar-trade-instrument {
+  color: var(--cal-text);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.calendar-result-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.calendar-result-pill.win {
+  background: rgba(55, 158, 103, 0.15);
+  color: var(--cal-green);
+}
+
+.calendar-result-pill.loss {
+  background: rgba(211, 75, 85, 0.15);
+  color: var(--cal-red);
+}
+
+.calendar-result-pill.breakeven {
+  background: rgba(200, 161, 65, 0.15);
+  color: var(--cal-yellow);
+}
+
+.calendar-result-pill.open {
+  background: rgba(76, 126, 202, 0.15);
+  color: var(--cal-blue);
+}
+
+.calendar-trade-meta {
+  color: var(--cal-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.calendar-trade-bottom {
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--cal-border);
+  font-size: 11px;
+}
+
+.calendar-trade-bottom strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.calendar-view-trade {
+  color: var(--cal-gold);
+  font-weight: 800;
+}
+
+/* =========================================================
+   TRADE DETAILS MODAL
+   ========================================================= */
+
+.calendar-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(3, 7, 4, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.calendar-trade-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 900px);
+  max-height: calc(100vh - 40px);
+  overflow: hidden;
+  border: 1px solid #35483a;
+  border-radius: 16px;
+  background: #131d16;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border-bottom: 1px solid var(--cal-border);
+}
+
+.calendar-modal-header > div {
+  min-width: 0;
+}
+
+.calendar-modal-header h2 {
+  margin: 8px 0;
+  color: var(--cal-text);
+  font-size: 23px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.calendar-modal-header p {
+  margin: 0;
+  color: var(--cal-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.calendar-modal-body {
+  min-height: 0;
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.calendar-detail-section {
+  margin-top: 26px;
+}
+
+.calendar-detail-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cal-border);
+  color: var(--cal-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.calendar-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.calendar-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--cal-border);
+  border-radius: 9px;
+  background: #19241c;
+}
+
+.calendar-detail-item span {
+  color: var(--cal-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.calendar-detail-item strong {
+  color: var(--cal-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.calendar-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 17px 24px;
+  border-top: 1px solid var(--cal-border);
+  background: #131d16;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .calendar-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar-panel {
+    padding: 18px;
+  }
+
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .calendar-day {
+    min-height: 94px;
+    padding: 8px;
+  }
+
+  .calendar-day-content {
+    margin-top: 10px;
+  }
+
+  .calendar-day-content strong {
+    font-size: 10px;
+  }
+
+  .calendar-day-content span {
+    font-size: 9px;
+  }
+
+  .calendar-daily-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 720px) {
+  .calendar-page-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .calendar-page-heading h2 {
+    font-size: 25px;
+  }
+
+  .calendar-page-heading p {
+    font-size: 12px;
+  }
+
+  .calendar-today-button {
+    padding: 9px 11px;
+    white-space: nowrap;
+  }
+
+  .calendar-panel,
+  .calendar-selection-panel {
+    padding: 13px;
+    border-radius: 12px;
+  }
+
+  .calendar-toolbar {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .calendar-toolbar h3,
+  .calendar-selection-heading h3 {
+    font-size: 18px;
+  }
+
+  .calendar-month-controls {
+    gap: 5px;
+  }
+
+  .calendar-month-controls button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .calendar-legend {
+    gap: 10px 13px;
+    padding: 11px;
+  }
+
+  .calendar-legend span {
+    font-size: 10px;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-weekday {
+    padding: 8px 0;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .calendar-day {
+    min-height: 77px;
+    padding: 5px;
+    border-radius: 7px;
+  }
+
+  .calendar-day-number {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .calendar-trade-count {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 5px;
+    font-size: 8px;
+  }
+
+  .calendar-day-content {
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .calendar-day-content strong {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .calendar-day-content span {
+    font-size: 8px;
+    line-height: 1.3;
+  }
+
+  .calendar-no-trades {
+    margin-top: 15px;
+    font-size: 8px;
+  }
+
+  .calendar-trade-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-trade-card {
+    padding: 15px;
+  }
+
+  .calendar-daily-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .calendar-daily-summary > div {
+    padding: 13px;
+  }
+
+  .calendar-footer-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-modal-backdrop {
+    align-items: center;
+    padding: 8px;
+  }
+
+  .calendar-trade-modal {
+    max-height: calc(100vh - 16px);
+    border-radius: 12px;
+  }
+
+  .calendar-modal-header,
+  .calendar-modal-body {
+    padding: 16px;
+  }
+
+  .calendar-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .calendar-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-modal-footer {
+    padding: 13px 16px;
+  }
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .calendar-overview {
+    gap: 9px;
+  }
+
+  .calendar-stat-card {
+    padding: 14px;
+    border-radius: 11px;
+  }
+
+  .calendar-stat-card strong {
+    margin: 11px 0 7px;
+    font-size: 19px;
+  }
+
+  .calendar-stat-card > span,
+  .calendar-stat-card small {
+    font-size: 10px;
+  }
+
+  .calendar-page-heading {
+    flex-direction: column;
+  }
+
+  .calendar-day {
+    min-height: 65px;
+    padding: 4px;
+  }
+
+  .calendar-day-number {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .calendar-trade-count {
+    min-width: 14px;
+    height: 14px;
+    padding: 0 2px;
+    font-size: 7px;
+  }
+
+  .calendar-day-content strong {
+    font-size: 8px;
+  }
+
+  .calendar-day-content span {
+    font-size: 7px;
+  }
+
+  .calendar-no-trades {
+    margin-top: 12px;
+    font-size: 7px;
+  }
+
+  .calendar-legend {
+    gap: 9px 11px;
+  }
+
+  .calendar-legend span {
+    font-size: 9px;
+  }
+
+  .calendar-selection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .trading-calendar *,
+  .trading-calendar *::before,
+  .trading-calendar *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,2810 @@
+/* =========================================================
+   PREMIUM GLASS THEME
+   Luxury Cream / Black / Champagne
+   Global visual layer — preserves existing component layouts
+========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --background: #7f6525;
+  --background-secondary: #d59e30;
+
+  --page: rgba(255, 253, 247, 0.72);
+  --panel: rgba(255, 253, 247, 0.62);
+  --panel-solid: #fffdf7;
+  --panel-hover: rgba(255, 255, 255, 0.88);
+  --card-bg: rgba(255, 253, 247, 0.68);
+
+  --text: #171713;
+  --text-h: #171713;
+  --text-secondary: #555349;
+  --muted: #777467;
+
+  --border: rgba(47, 43, 32, 0.12);
+  --border-strong: rgba(47, 43, 32, 0.22);
+  --border-color: rgba(47, 43, 32, 0.14);
+
+  --accent: #171713;
+  --accent-hover: #333128;
+  --accent-text: #ffffff;
+
+  --gold: #a78c52;
+  --green: #287653;
+  --green-bg: rgba(40, 118, 83, 0.10);
+  --red: #ad4141;
+  --red-bg: rgba(173, 65, 65, 0.10);
+  --blue: #526e91;
+  --purple: #76628d;
+
+  --input: rgba(255, 255, 255, 0.58);
+  --input-bg: rgba(255, 255, 255, 0.58);
+  --panel-hover: rgba(255, 255, 255, 0.88);
+
+  --glass-blur: blur(24px);
+
+  --glass-shadow:
+    0 12px 35px rgba(47, 40, 25, 0.075),
+    0 3px 10px rgba(47, 40, 25, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+
+  --glass-shadow-hover:
+    0 18px 45px rgba(47, 40, 25, 0.11),
+    0 5px 14px rgba(47, 40, 25, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+
+  --radius: 18px;
+  --radius-small: 12px;
+}
+
+/* ---------------------------------------------------------
+   FOUNDATION
+--------------------------------------------------------- */
+
+html {
+  min-height: 100%;
+  background: var(--background) !important;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text) !important;
+  background:
+    radial-gradient(
+      ellipse at 8% 4%,
+      rgba(196, 186, 49, 0.94),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 95% 30%,
+      rgba(220, 205, 171, 0.34),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 45% 100%,
+      rgba(255, 255, 255, 0.48),
+      transparent 45%
+    ),
+    var(--background) !important;
+
+  font-family: "DM Sans", "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+  background: transparent !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #fff;
+  background: #292820;
+}
+
+/* ---------------------------------------------------------
+   APP BACKGROUND AND MAIN CONTENT
+--------------------------------------------------------- */
+
+.app-shell {
+  min-height: 100vh;
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+.main-area {
+  min-width: 0;
+  background: transparent !important;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 34px 38px 30px;
+}
+
+/* ---------------------------------------------------------
+   SIDEBAR — FROSTED GLASS
+--------------------------------------------------------- */
+
+.sidebar {
+  background: rgba(255, 253, 247, 0.70) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    8px 0 35px rgba(52, 45, 30, 0.045),
+    inset -1px 0 0 rgba(255, 255, 255, 0.55) !important;
+
+  backdrop-filter: blur(30px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(145%) !important;
+}
+
+.brand-copy strong,
+.workspace-copy strong,
+.profile-copy strong,
+.sidebar-tip > strong {
+  color: #171713 !important;
+  font-weight: 850 !important;
+}
+
+.brand-copy span,
+.workspace-copy span,
+.profile-copy span,
+.sidebar-tip small {
+  color: #777467 !important;
+}
+
+.workspace-switcher,
+.sidebar-tip {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-group-label {
+  color: #8a8678 !important;
+  font-weight: 850 !important;
+  letter-spacing: 1.5px;
+}
+
+.nav-item {
+  color: #555349 !important;
+  font-weight: 750 !important;
+  border-color: transparent !important;
+}
+
+.nav-item:hover {
+  color: #171713 !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.nav-item-active,
+.nav-item-active:hover {
+  color: #fff !important;
+  background: linear-gradient(145deg, #39382f, #11110e) !important;
+  border: 1px solid rgba(0, 0, 0, 0.18) !important;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+.nav-item-active svg {
+  color: #fff !important;
+}
+
+.sidebar-footer {
+  border-top-color: var(--border) !important;
+}
+
+/* ---------------------------------------------------------
+   TOP NAVIGATION
+--------------------------------------------------------- */
+
+.topbar {
+  background: rgba(245, 241, 232, 0.76) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 5px 20px rgba(47, 40, 25, 0.035);
+
+  backdrop-filter: blur(26px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(150%) !important;
+}
+
+.breadcrumb,
+.breadcrumb strong {
+  color: var(--text) !important;
+  font-weight: 750 !important;
+}
+
+.global-search,
+.icon-button {
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.global-search:focus-within {
+  border-color: var(--gold) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.global-search input {
+  color: var(--text) !important;
+}
+
+.global-search input::placeholder {
+  color: #8c887b !important;
+}
+
+.icon-button {
+  color: var(--text) !important;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* ---------------------------------------------------------
+   PAGE HEADINGS AND TYPOGRAPHY
+--------------------------------------------------------- */
+
+.page-heading h1,
+.page-heading h2,
+.page-heading h3,
+.page-heading strong,
+.page-heading p {
+  color: var(--text);
+}
+
+.page-heading h1 {
+  font-family: "Manrope", "DM Sans", sans-serif !important;
+  font-weight: 850 !important;
+  letter-spacing: -1.5px;
+}
+
+.page-heading p {
+  color: var(--text-secondary) !important;
+  font-weight: 550;
+}
+
+.page-heading .eyebrow,
+.eyebrow {
+  color: #807967 !important;
+  font-weight: 850 !important;
+  letter-spacing: 1.6px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  font-family: "Manrope", "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 850;
+}
+
+p {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------
+   BUTTON SYSTEM
+--------------------------------------------------------- */
+
+.button,
+.button-primary,
+.journal-submit,
+.history-primary-button,
+.calendar-primary-button {
+  color: #fff !important;
+  background: linear-gradient(145deg, #39382f, #11110e) !important;
+  border: 1px solid rgba(0, 0, 0, 0.20) !important;
+  border-radius: 11px !important;
+  box-shadow:
+    0 7px 16px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  font-weight: 800 !important;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease !important;
+}
+
+.button:hover,
+.button-primary:hover,
+.journal-submit:hover,
+.history-primary-button:hover,
+.calendar-primary-button:hover {
+  color: #fff !important;
+  background: linear-gradient(145deg, #4a493e, #202019) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.button-secondary,
+.journal-reset,
+.history-clear-button,
+.history-view-button,
+.calendar-secondary-button,
+.calendar-today-button {
+  color: #25241e !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: var(--glass-shadow) !important;
+  font-weight: 800 !important;
+}
+
+.button-secondary:hover,
+.journal-reset:hover,
+.history-clear-button:hover,
+.history-view-button:hover,
+.calendar-secondary-button:hover,
+.calendar-today-button:hover {
+  color: #111 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: var(--gold) !important;
+}
+
+.delete-trade-button,
+.history-primary-button.delete-trade-button {
+  color: #fff !important;
+  background: linear-gradient(145deg, #c34d48, #92312e) !important;
+  border-color: rgba(130, 35, 32, 0.25) !important;
+}
+
+.delete-trade-button:hover,
+.history-primary-button.delete-trade-button:hover {
+  background: linear-gradient(145deg, #d15b55, #a33a35) !important;
+}
+
+/* ---------------------------------------------------------
+   GLASS PANELS
+--------------------------------------------------------- */
+
+.panel,
+.stat-card,
+.journal-section,
+.journal-count,
+.journal-calculations,
+.saved-trade,
+.smc-score-panel,
+.history-count,
+.history-toolbar,
+.history-filters,
+.history-table-wrapper,
+.history-empty,
+.calendar-panel,
+.calendar-selection-panel,
+.calendar-stat-card,
+.screenshot-gallery,
+.screenshot-gallery-toolbar,
+.screenshot-summary-card,
+.screenshot-group,
+.screenshot-card,
+.risk-panel,
+.analytics-panel {
+  color: var(--text) !important;
+  background: rgba(255, 253, 247, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: 17px;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+.panel,
+.journal-section,
+.calendar-panel,
+.calendar-selection-panel {
+  padding: 23px;
+}
+
+.panel-heading h2,
+.panel-heading p,
+.panel-heading strong {
+  color: var(--text) !important;
+}
+
+.panel-heading p {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   DASHBOARD STAT CARDS
+--------------------------------------------------------- */
+
+.stat-card,
+.calendar-stat-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(255, 253, 247, 0.55)
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.stat-card::before,
+.calendar-stat-card::before {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  right: 17px;
+  height: 2px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.72;
+  content: "";
+}
+
+.stat-card:hover,
+.calendar-stat-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+.stat-label,
+.stat-bottom,
+.stat-muted {
+  color: var(--text-secondary) !important;
+  font-weight: 650;
+}
+
+.stat-value {
+  color: #171713 !important;
+  font-weight: 900 !important;
+}
+
+.stat-icon {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+/* ---------------------------------------------------------
+   INPUTS, SELECTS AND TEXT AREAS
+--------------------------------------------------------- */
+
+input,
+select,
+textarea {
+  color: var(--text);
+}
+
+.journal-field input,
+.journal-field select,
+.journal-field textarea,
+.history-search input,
+.history-filters input,
+.history-filters select,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+input[type="email"],
+select,
+textarea {
+  color: #24231e !important;
+  background: rgba(255, 255, 255, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 3px rgba(50, 44, 30, 0.035),
+    0 2px 8px rgba(50, 44, 30, 0.025);
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #999487 !important;
+  font-weight: 450;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: rgba(167, 140, 82, 0.75) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    0 0 0 3px rgba(167, 140, 82, 0.11),
+    inset 0 1px 3px rgba(50, 44, 30, 0.025);
+}
+
+select option {
+  color: #171713;
+  background: #fffdf7;
+}
+
+/* ---------------------------------------------------------
+   TRADE JOURNAL
+--------------------------------------------------------- */
+
+.journal-workspace {
+  color: var(--text) !important;
+}
+
+.journal-intro h1,
+.journal-intro h2,
+.journal-section h2,
+.journal-section h3 {
+  color: #171713 !important;
+  font-weight: 850 !important;
+}
+
+.journal-intro p,
+.journal-field label,
+.journal-section p {
+  color: var(--text-secondary);
+}
+
+.journal-kicker {
+  color: var(--gold) !important;
+  font-weight: 850 !important;
+  letter-spacing: 1.5px;
+}
+
+.journal-section {
+  margin-bottom: 18px;
+  padding: 23px !important;
+}
+
+.journal-field label,
+.journal-field > span {
+  font-weight: 800 !important;
+}
+
+.journal-calculations {
+  background: rgba(255, 255, 255, 0.60) !important;
+}
+
+.saved-trade {
+  background: rgba(255, 255, 255, 0.68) !important;
+}
+
+.smc-score-panel {
+  background: rgba(255, 253, 247, 0.75) !important;
+}
+
+.smc-score-header strong,
+.smc-score-number {
+  color: #171713 !important;
+  font-weight: 900 !important;
+}
+
+.smc-score-summary,
+.smc-score-disclaimer {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   TRADE HISTORY
+--------------------------------------------------------- */
+
+.trade-history {
+  color: var(--text) !important;
+}
+
+.history-heading h2,
+.history-results-heading h3,
+.history-modal-header h2,
+.history-empty h3,
+.detail-section h3 {
+  color: #171713 !important;
+  font-weight: 850 !important;
+}
+
+.history-heading p,
+.history-results-heading p,
+.history-modal-header p,
+.history-empty p,
+.detail-item span {
+  color: var(--text-secondary) !important;
+}
+
+.history-eyebrow {
+  color: var(--gold) !important;
+  font-weight: 850 !important;
+}
+
+.history-count,
+.trade-history .history-toolbar,
+.trade-history .history-filters,
+.trade-history .history-table-wrapper,
+.trade-history .history-empty {
+  background: rgba(255, 253, 247, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.trade-history .history-search,
+.trade-history .history-filters select,
+.trade-history .history-filters input {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+}
+
+.trade-history .history-table th {
+  color: #5c594e !important;
+  background: rgba(235, 230, 218, 0.75) !important;
+  font-weight: 850 !important;
+}
+
+.trade-history .history-table td {
+  color: #27261f !important;
+  font-weight: 600;
+  border-bottom-color: rgba(47, 43, 32, 0.09) !important;
+}
+
+.trade-history .history-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.70) !important;
+}
+
+.trade-history .history-result {
+  background: rgba(255, 255, 255, 0.70) !important;
+  border-color: rgba(47, 43, 32, 0.10) !important;
+  font-weight: 800 !important;
+}
+
+.trade-history .history-view-button {
+  color: #292820 !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(47, 43, 32, 0.12) !important;
+  font-weight: 800 !important;
+}
+
+.trade-history .history-view-button:hover {
+  background: #fff !important;
+  border-color: var(--gold) !important;
+}
+
+.trade-history .history-modal {
+  color: var(--text) !important;
+  background: rgba(255, 253, 247, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 30px 90px rgba(25, 22, 14, 0.28) !important;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.trade-history .history-modal-header,
+.trade-history .history-modal-footer {
+  border-color: var(--border) !important;
+}
+
+.trade-history .detail-item {
+  background: rgba(255, 255, 255, 0.67) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.trade-history .detail-item strong {
+  color: #24231e !important;
+  font-weight: 750 !important;
+}
+
+/* ---------------------------------------------------------
+   SCREENSHOT GALLERY
+--------------------------------------------------------- */
+
+.screenshot-gallery,
+.screenshot-gallery * {
+  color: inherit;
+}
+
+.screenshot-gallery {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.screenshot-gallery-toolbar,
+.screenshot-summary-card,
+.screenshot-group,
+.screenshot-card {
+  background: rgba(255, 253, 247, 0.67) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.screenshot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+/* Existing screenshot class variations */
+.history-screenshot-card {
+  color: var(--text) !important;
+  background: rgba(255, 253, 247, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.history-screenshot-card img {
+  background: #e9e4d9 !important;
+  border: 1px solid rgba(47, 43, 32, 0.08);
+}
+
+.history-screenshot-number {
+  color: var(--gold) !important;
+  font-weight: 850;
+}
+
+.history-screenshot-caption {
+  color: var(--text) !important;
+  font-weight: 700;
+}
+
+.history-screenshot-open {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   SCREENSHOT LIGHTBOX
+--------------------------------------------------------- */
+
+.history-image-lightbox {
+  background: rgba(20, 19, 15, 0.84) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.history-image-lightbox-content {
+  background: rgba(255, 253, 247, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.40);
+}
+
+.history-image-lightbox-header {
+  color: #171713 !important;
+}
+
+.history-image-lightbox-header span {
+  color: #777467 !important;
+}
+
+.history-image-lightbox-header button {
+  color: #171713 !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: var(--border) !important;
+}
+
+/* ---------------------------------------------------------
+   TRADING CALENDAR — REPLACE OLD DARK THEME
+--------------------------------------------------------- */
+
+.trading-calendar {
+  --cal-bg: #eeeae0;
+  --cal-surface: rgba(255, 253, 247, 0.66);
+  --cal-surface-hover: rgba(255, 255, 255, 0.94);
+  --cal-border: rgba(47, 43, 32, 0.12);
+  --cal-text: #171713;
+  --cal-muted: #716e62;
+  --cal-gold: #a78c52;
+  --cal-green: #287653;
+  --cal-red: #ad4141;
+  --cal-yellow: #a78c52;
+  --cal-blue: #526e91;
+
+  color: var(--cal-text) !important;
+  background: transparent !important;
+}
+
+.trading-calendar .calendar-page-heading h2,
+.trading-calendar .calendar-toolbar h3,
+.trading-calendar .calendar-selection-heading h3,
+.trading-calendar .calendar-modal-header h2,
+.trading-calendar .calendar-detail-section h3 {
+  color: #171713 !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-page-heading p,
+.trading-calendar .calendar-selection-heading p {
+  color: #625f54 !important;
+}
+
+.trading-calendar .calendar-eyebrow {
+  color: var(--gold) !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-panel,
+.trading-calendar .calendar-selection-panel {
+  background: rgba(255, 253, 247, 0.67) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+.trading-calendar .calendar-stat-card {
+  background: rgba(255, 253, 247, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.trading-calendar .calendar-stat-card > span,
+.trading-calendar .calendar-stat-card small {
+  color: #6c695e !important;
+  font-weight: 650;
+}
+
+.trading-calendar .calendar-stat-card strong {
+  color: #171713 !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-legend {
+  background: rgba(255, 255, 255, 0.54) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.trading-calendar .calendar-legend span {
+  color: #5d5a50 !important;
+  font-weight: 700;
+}
+
+.trading-calendar .calendar-weekday {
+  color: #716d60 !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-day {
+  color: #24231e !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.trading-calendar .calendar-day-profit {
+  background: rgba(40, 118, 83, 0.10) !important;
+  border-color: rgba(40, 118, 83, 0.23) !important;
+}
+
+.trading-calendar .calendar-day-loss {
+  background: rgba(173, 65, 65, 0.09) !important;
+  border-color: rgba(173, 65, 65, 0.22) !important;
+}
+
+.trading-calendar .calendar-day-breakeven {
+  background: rgba(167, 140, 82, 0.11) !important;
+  border-color: rgba(167, 140, 82, 0.25) !important;
+}
+
+.trading-calendar .calendar-day-pending {
+  background: rgba(82, 110, 145, 0.09) !important;
+  border-color: rgba(82, 110, 145, 0.22) !important;
+}
+
+.trading-calendar .calendar-day-number {
+  color: #24231e !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-day-today .calendar-day-number {
+  color: #fff !important;
+  background: #292820 !important;
+}
+
+.trading-calendar .calendar-trade-count {
+  color: #39372f !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(47, 43, 32, 0.10) !important;
+}
+
+.trading-calendar .calendar-day-content strong {
+  color: #24231e !important;
+  font-weight: 900 !important;
+}
+
+.trading-calendar .calendar-day-content span,
+.trading-calendar .calendar-no-trades {
+  color: #716d61 !important;
+}
+
+.trading-calendar .calendar-month-controls button {
+  color: #25241e !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-shadow);
+}
+
+.trading-calendar .calendar-month-controls button:hover {
+  color: #171713 !important;
+  background: #fff !important;
+  border-color: var(--gold) !important;
+}
+
+.trading-calendar .calendar-daily-summary > div,
+.trading-calendar .calendar-trade-card,
+.trading-calendar .calendar-detail-item {
+  color: #24231e !important;
+  background: rgba(255, 255, 255, 0.70) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.trading-calendar .calendar-daily-summary span,
+.trading-calendar .calendar-trade-meta,
+.trading-calendar .calendar-detail-item span {
+  color: #716d61 !important;
+}
+
+.trading-calendar .calendar-daily-summary strong,
+.trading-calendar .calendar-trade-instrument,
+.trading-calendar .calendar-detail-item strong {
+  color: #171713 !important;
+  font-weight: 850 !important;
+}
+
+.trading-calendar .calendar-empty-day {
+  background: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(167, 140, 82, 0.36) !important;
+}
+
+.trading-calendar .calendar-empty-day h4 {
+  color: #171713 !important;
+}
+
+.trading-calendar .calendar-empty-day p {
+  color: #716d61 !important;
+}
+
+.trading-calendar .calendar-footer-note {
+  color: #716d61 !important;
+  border-color: var(--border) !important;
+}
+
+.trading-calendar .calendar-modal-backdrop {
+  background: rgba(28, 26, 20, 0.56) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.trading-calendar .calendar-trade-modal {
+  color: var(--text) !important;
+  background: rgba(255, 253, 247, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 30px 90px rgba(20, 18, 12, 0.28) !important;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.trading-calendar .calendar-modal-header,
+.trading-calendar .calendar-modal-footer {
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+
+.trading-calendar .calendar-modal-header p {
+  color: #716d61 !important;
+}
+
+/* ---------------------------------------------------------
+   ANALYTICS AND RISK PANELS
+--------------------------------------------------------- */
+
+.analytics,
+.analytics-page,
+.analytics-workspace,
+.risk-analysis,
+.risk-analysis-page,
+.risk-workspace {
+  color: var(--text) !important;
+}
+
+.analytics-page > *,
+.analytics-workspace > *,
+.risk-analysis-page > *,
+.risk-workspace > * {
+  color: inherit;
+}
+
+.analytics-page [class*="card"],
+.analytics-page [class*="panel"],
+.analytics-workspace [class*="card"],
+.analytics-workspace [class*="panel"],
+.risk-analysis-page [class*="card"],
+.risk-analysis-page [class*="panel"],
+.risk-workspace [class*="card"],
+.risk-workspace [class*="panel"] {
+  background-color: rgba(255, 253, 247, 0.66);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------------------------------------------------------
+   TABLES ACROSS THE APP
+--------------------------------------------------------- */
+
+table {
+  color: var(--text);
+}
+
+thead th {
+  color: #5d594e;
+  font-weight: 850;
+}
+
+tbody td {
+  color: #292820;
+}
+
+tbody tr {
+  transition: background 160ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+/* ---------------------------------------------------------
+   SCROLLBARS
+--------------------------------------------------------- */
+
+* {
+  scrollbar-color: rgba(125, 115, 91, 0.38) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: rgba(125, 115, 91, 0.36);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 115, 91, 0.58);
+  background-clip: padding-box;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .page-content {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-content {
+    padding: 22px 15px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heading-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel,
+  .journal-section,
+  .calendar-panel,
+  .calendar-selection-panel {
+    padding: 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .history-modal,
+  .calendar-trade-modal {
+    border-radius: 13px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------------------- */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(167, 140, 82, 0.85) !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================================
+   LUXURY CREAM THEME — TYPOGRAPHY REFINEMENT
+   Enlarges application text while preserving the sidebar.
+   No layout, colour or component functionality changes.
+========================================================= */
+
+:root {
+  --background: #f5f0e6;
+  --background-secondary: #eee7da;
+
+  --panel: rgba(255, 253, 247, 0.76);
+  --panel-solid: #fffdf7;
+  --panel-hover: rgba(255, 255, 255, 0.94);
+
+  --text: #171714;
+  --text-secondary: #55544d;
+  --muted: #77746b;
+
+  --border: rgba(38, 36, 29, 0.11);
+  --border-strong: rgba(38, 36, 29, 0.19);
+
+  --accent: #171714;
+  --accent-hover: #34332e;
+  --accent-text: #ffffff;
+
+  --glass-shadow:
+    0 8px 28px rgba(54, 48, 35, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ---------------------------------------------------------
+   BACKGROUND — PRESERVE EXISTING THEME
+--------------------------------------------------------- */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #f5f0e6 !important;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 12% 5%,
+      rgba(255, 255, 255, 0.95),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 80%,
+      rgba(221, 208, 182, 0.28),
+      transparent 45%
+    ),
+    #f5f0e6 !important;
+
+  font-family: "DM Sans", "Segoe UI", sans-serif !important;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell,
+.main-area,
+.page-content {
+  background: transparent !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+p,
+label,
+input,
+select,
+textarea {
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------
+   SIDEBAR
+   INTENTIONALLY PRESERVED — NO TYPOGRAPHY CHANGES
+--------------------------------------------------------- */
+
+/* Sidebar font sizes remain controlled by the existing
+   sidebar styles in App.css. */
+
+/* ---------------------------------------------------------
+   GLOBAL TYPOGRAPHY
+--------------------------------------------------------- */
+
+.page-content {
+  font-size: 15px;
+}
+
+.page-heading h1 {
+  font-size: clamp(32px, 3vw, 38px) !important;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.page-heading h2 {
+  font-size: 27px;
+}
+
+.page-heading p {
+  font-size: 15px !important;
+  line-height: 1.65;
+}
+
+.page-heading .eyebrow,
+.page-content > .eyebrow,
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+/* General headings */
+
+.page-content h2 {
+  line-height: 1.3;
+}
+
+.page-content h3 {
+  line-height: 1.35;
+}
+
+/* ---------------------------------------------------------
+   TOP NAVIGATION
+--------------------------------------------------------- */
+
+.breadcrumb {
+  font-size: 13px;
+}
+
+.breadcrumb strong {
+  font-size: 13px;
+}
+
+.global-search input {
+  font-size: 13px;
+}
+
+.global-search input::placeholder {
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   DASHBOARD
+--------------------------------------------------------- */
+
+.panel-heading h2 {
+  font-size: 18px !important;
+}
+
+.panel-heading p {
+  font-size: 13px !important;
+  line-height: 1.55;
+}
+
+.stat-label {
+  font-size: 13px !important;
+}
+
+.stat-value {
+  font-size: 32px !important;
+  line-height: 1.2;
+}
+
+.stat-bottom {
+  font-size: 12px !important;
+}
+
+.stat-muted {
+  font-size: 12px !important;
+}
+
+/* Dashboard tables and supporting information */
+
+.page-content table {
+  font-size: 13px;
+}
+
+.page-content table th {
+  font-size: 11px;
+}
+
+.page-content table td {
+  font-size: 13px;
+}
+
+.page-content table th,
+.page-content table td {
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS
+--------------------------------------------------------- */
+
+.page-content .button,
+.page-content .button-primary,
+.page-content .button-secondary,
+.page-content button {
+  font-size: 13px;
+}
+
+.journal-submit,
+.history-primary-button,
+.calendar-primary-button {
+  font-size: 14px !important;
+}
+
+.journal-reset,
+.history-clear-button,
+.history-view-button,
+.calendar-secondary-button,
+.calendar-today-button {
+  font-size: 13px !important;
+}
+
+/* ---------------------------------------------------------
+   FORM FIELDS
+--------------------------------------------------------- */
+
+.journal-field label,
+.journal-field > span,
+.journal-field > label {
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+.journal-form input,
+.journal-form select,
+.journal-form textarea,
+.journal-field input,
+.journal-field select,
+.journal-field textarea {
+  font-size: 14px !important;
+}
+
+input,
+select,
+textarea {
+  font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   TRADE JOURNAL
+--------------------------------------------------------- */
+
+.journal-kicker {
+  font-size: 11px;
+}
+
+.journal-intro h1 {
+  font-size: clamp(30px, 3vw, 36px) !important;
+}
+
+.journal-intro p {
+  font-size: 15px !important;
+  line-height: 1.65;
+}
+
+.journal-section h2 {
+  font-size: 19px !important;
+}
+
+.journal-section h3 {
+  font-size: 16px !important;
+}
+
+.journal-section p {
+  font-size: 13px;
+}
+
+.journal-field label,
+.journal-field > span {
+  font-size: 13px !important;
+}
+
+.journal-field input,
+.journal-field select,
+.journal-field textarea {
+  font-size: 14px !important;
+}
+
+.journal-count strong {
+  font-size: 29px;
+}
+
+.journal-count span {
+  font-size: 13px;
+}
+
+.journal-calculations {
+  font-size: 13px;
+}
+
+.saved-trade {
+  font-size: 13px;
+}
+
+.saved-trade strong {
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------
+   SMC QUALITY SCORE
+--------------------------------------------------------- */
+
+.smc-score-header strong {
+  font-size: 17px;
+}
+
+.smc-score-number {
+  font-size: 42px !important;
+  line-height: 1.15;
+}
+
+.smc-score-summary {
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+
+.smc-score-disclaimer {
+  font-size: 12px !important;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------
+   TRADE HISTORY
+--------------------------------------------------------- */
+
+.history-heading h2 {
+  font-size: 32px !important;
+}
+
+.history-heading p {
+  font-size: 15px !important;
+  line-height: 1.6;
+}
+
+.history-eyebrow {
+  font-size: 11px;
+}
+
+.history-results-heading h3 {
+  font-size: 19px !important;
+}
+
+.history-results-heading p {
+  font-size: 13px !important;
+}
+
+.history-search input,
+.history-filters input,
+.history-filters select {
+  font-size: 13px !important;
+}
+
+.trade-history .history-table {
+  font-size: 13px !important;
+}
+
+.trade-history .history-table th {
+  font-size: 11px !important;
+}
+
+.trade-history .history-table td {
+  font-size: 13px !important;
+}
+
+.trade-history .history-result {
+  font-size: 12px !important;
+}
+
+.trade-history .history-view-button {
+  font-size: 12px !important;
+}
+
+.history-modal-header h2 {
+  font-size: 23px !important;
+}
+
+.history-modal-header p {
+  font-size: 13px !important;
+}
+
+.detail-item span {
+  font-size: 12px !important;
+}
+
+.detail-item strong {
+  font-size: 14px !important;
+}
+
+/* ---------------------------------------------------------
+   SCREENSHOT GALLERY
+--------------------------------------------------------- */
+
+.screenshot-gallery {
+  font-size: 14px;
+}
+
+.screenshot-gallery-toolbar input,
+.screenshot-gallery-toolbar select {
+  font-size: 13px !important;
+}
+
+.screenshot-summary-card strong {
+  font-size: 27px;
+}
+
+.screenshot-summary-card span {
+  font-size: 12px;
+}
+
+.screenshot-card strong {
+  font-size: 15px;
+}
+
+.screenshot-card p {
+  font-size: 13px;
+}
+
+.history-screenshot-caption {
+  font-size: 13px;
+}
+
+.history-screenshot-number {
+  font-size: 12px;
+}
+
+.history-screenshot-open {
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   TRADING CALENDAR
+--------------------------------------------------------- */
+
+.trading-calendar {
+  font-size: 14px;
+}
+
+.trading-calendar .calendar-page-heading h2 {
+  font-size: clamp(30px, 3vw, 36px) !important;
+}
+
+.trading-calendar .calendar-page-heading p {
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+
+.trading-calendar .calendar-toolbar h3 {
+  font-size: 19px !important;
+}
+
+.trading-calendar .calendar-selection-heading h3 {
+  font-size: 19px !important;
+}
+
+.trading-calendar .calendar-selection-heading p {
+  font-size: 13px !important;
+}
+
+.trading-calendar .calendar-stat-card > span {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-stat-card strong {
+  font-size: 25px !important;
+}
+
+.trading-calendar .calendar-stat-card small {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-legend span {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-weekday {
+  font-size: 11px !important;
+}
+
+.trading-calendar .calendar-day-number {
+  font-size: 13px !important;
+}
+
+.trading-calendar .calendar-day-content strong {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-day-content span {
+  font-size: 11px !important;
+}
+
+.trading-calendar .calendar-trade-count {
+  font-size: 11px !important;
+}
+
+.trading-calendar .calendar-daily-summary span,
+.trading-calendar .calendar-trade-meta,
+.trading-calendar .calendar-detail-item span {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-daily-summary strong,
+.trading-calendar .calendar-trade-instrument,
+.trading-calendar .calendar-detail-item strong {
+  font-size: 14px !important;
+}
+
+.trading-calendar .calendar-empty-day h4 {
+  font-size: 16px !important;
+}
+
+.trading-calendar .calendar-empty-day p {
+  font-size: 13px !important;
+}
+
+.trading-calendar .calendar-footer-note {
+  font-size: 12px !important;
+}
+
+.trading-calendar .calendar-modal-header h2 {
+  font-size: 22px !important;
+}
+
+.trading-calendar .calendar-modal-header p {
+  font-size: 13px !important;
+}
+
+/* ---------------------------------------------------------
+   ANALYTICS AND RISK ANALYSIS
+--------------------------------------------------------- */
+
+.analytics,
+.analytics-page,
+.analytics-workspace,
+.risk-analysis,
+.risk-analysis-page,
+.risk-workspace {
+  font-size: 14px;
+}
+
+.analytics-page h1,
+.analytics-workspace h1,
+.risk-analysis-page h1,
+.risk-workspace h1 {
+  font-size: clamp(30px, 3vw, 36px);
+}
+
+.analytics-page h2,
+.analytics-workspace h2,
+.risk-analysis-page h2,
+.risk-workspace h2 {
+  font-size: 19px;
+}
+
+.analytics-page h3,
+.analytics-workspace h3,
+.risk-analysis-page h3,
+.risk-workspace h3 {
+  font-size: 16px;
+}
+
+.analytics-page p,
+.analytics-workspace p,
+.risk-analysis-page p,
+.risk-workspace p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   TABLES ACROSS THE APP
+--------------------------------------------------------- */
+
+.page-content table {
+  line-height: 1.5;
+}
+
+.page-content thead th {
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.page-content tbody td {
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE TYPOGRAPHY
+--------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .page-heading h1 {
+    font-size: 32px !important;
+  }
+
+  .stat-value {
+    font-size: 29px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 14px;
+  }
+
+  .page-content {
+    padding: 22px 15px;
+  }
+
+  .page-heading h1 {
+    font-size: 29px !important;
+  }
+
+  .page-heading p {
+    font-size: 14px !important;
+  }
+
+  .panel-heading h2 {
+    font-size: 17px !important;
+  }
+
+  .stat-value {
+    font-size: 27px !important;
+  }
+
+  .history-heading h2 {
+    font-size: 28px !important;
+  }
+
+  .trading-calendar .calendar-page-heading h2 {
+    font-size: 29px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-heading h1 {
+    font-size: 27px !important;
+  }
+
+  .page-heading p {
+    font-size: 13px !important;
+  }
+
+  .panel-heading h2 {
+    font-size: 16px !important;
+  }
+
+  .panel-heading p {
+    font-size: 12px !important;
+  }
+
+  .stat-label {
+    font-size: 12px !important;
+  }
+
+  .stat-value {
+    font-size: 25px !important;
+  }
+
+  .stat-bottom {
+    font-size: 11px !important;
+  }
+
+  .journal-section h2 {
+    font-size: 17px !important;
+  }
+
+  .journal-field label,
+  .journal-field > span {
+    font-size: 12px !important;
+  }
+
+  .journal-field input,
+  .journal-field select,
+  .journal-field textarea {
+    font-size: 14px !important;
+  }
+
+  .trade-history .history-table th {
+    font-size: 10px !important;
+  }
+
+  .trade-history .history-table td {
+    font-size: 12px !important;
+  }
+
+  .trading-calendar .calendar-stat-card strong {
+    font-size: 22px !important;
+  }
+
+  .trading-calendar .calendar-day-content span {
+    font-size: 10px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   TRANSITIONS
+--------------------------------------------------------- */
+
+.panel,
+.stat-card,
+.button,
+.icon-button {
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+/* =========================================================
+   DARK MODE
+   Deep charcoal / Champagne gold
+   Controlled by the existing data-theme attribute.
+   Preserves layouts, functionality and sidebar typography.
+========================================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #151613;
+  --background-secondary: #1d1e1a;
+
+  --page: rgba(29, 30, 26, 0.88);
+  --panel: rgba(34, 35, 30, 0.88);
+  --panel-solid: #252620;
+  --panel-hover: #303129;
+  --card-bg: rgba(37, 38, 32, 0.88);
+
+  --text: #f1efe7;
+  --text-h: #f7f5ed;
+  --text-secondary: #b8b6aa;
+  --muted: #929084;
+
+  --border: rgba(235, 229, 208, 0.10);
+  --border-strong: rgba(235, 229, 208, 0.18);
+  --border-color: rgba(235, 229, 208, 0.12);
+
+  --accent: #d5bd83;
+  --accent-hover: #e3cd96;
+  --accent-text: #171713;
+
+  --gold: #d5b979;
+  --green: #68bd91;
+  --green-bg: rgba(76, 176, 119, 0.13);
+  --red: #e17d78;
+  --red-bg: rgba(213, 83, 77, 0.13);
+  --blue: #8ba9d1;
+  --purple: #b19acb;
+
+  --input: rgba(24, 25, 21, 0.85);
+  --input-bg: rgba(24, 25, 21, 0.85);
+
+  --glass-blur: blur(24px);
+
+  --glass-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.22),
+    0 3px 10px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  --glass-shadow-hover:
+    0 18px 45px rgba(0, 0, 0, 0.30),
+    0 5px 14px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ---------------------------------------------------------
+   FOUNDATION AND APP BACKGROUND
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root {
+  background: #151613 !important;
+}
+
+:root[data-theme="dark"] body {
+  color: var(--text) !important;
+
+  background:
+    radial-gradient(
+      ellipse at 8% 4%,
+      rgba(91, 78, 48, 0.20),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 95% 75%,
+      rgba(72, 66, 47, 0.13),
+      transparent 42%
+    ),
+    #151613 !important;
+}
+
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .main-area,
+:root[data-theme="dark"] .page-content {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+:root[data-theme="dark"] ::selection {
+  color: #171713;
+  background: #d5b979;
+}
+
+/* ---------------------------------------------------------
+   SIDEBAR — DARK GLASS
+   Typography intentionally unchanged.
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .sidebar {
+  background: rgba(28, 29, 25, 0.90) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+
+  box-shadow:
+    8px 0 35px rgba(0, 0, 0, 0.22),
+    inset -1px 0 0 rgba(255, 255, 255, 0.025) !important;
+
+  backdrop-filter: blur(30px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%) !important;
+}
+
+:root[data-theme="dark"] .brand-copy strong,
+:root[data-theme="dark"] .workspace-copy strong,
+:root[data-theme="dark"] .profile-copy strong,
+:root[data-theme="dark"] .sidebar-tip > strong {
+  color: #f1efe7 !important;
+}
+
+:root[data-theme="dark"] .brand-copy span,
+:root[data-theme="dark"] .workspace-copy span,
+:root[data-theme="dark"] .profile-copy span,
+:root[data-theme="dark"] .sidebar-tip small {
+  color: #a5a397 !important;
+}
+
+:root[data-theme="dark"] .workspace-switcher,
+:root[data-theme="dark"] .sidebar-tip {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+:root[data-theme="dark"] .nav-group-label {
+  color: #929084 !important;
+}
+
+:root[data-theme="dark"] .nav-item {
+  color: #c0beb2 !important;
+  border-color: transparent !important;
+}
+
+:root[data-theme="dark"] .nav-item:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+:root[data-theme="dark"] .nav-item-active,
+:root[data-theme="dark"] .nav-item-active:hover {
+  color: #171713 !important;
+  background: linear-gradient(145deg, #e0c990, #b89b5e) !important;
+  border: 1px solid rgba(225, 204, 151, 0.35) !important;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+:root[data-theme="dark"] .nav-item-active svg {
+  color: #171713 !important;
+}
+
+:root[data-theme="dark"] .sidebar-footer {
+  border-top-color: var(--border) !important;
+}
+
+/* ---------------------------------------------------------
+   TOPBAR
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .topbar {
+  color: var(--text) !important;
+  background: rgba(24, 25, 21, 0.86) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15) !important;
+
+  backdrop-filter: blur(26px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(130%) !important;
+}
+
+:root[data-theme="dark"] .breadcrumb,
+:root[data-theme="dark"] .breadcrumb strong {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .global-search,
+:root[data-theme="dark"] .icon-button {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .global-search:focus-within {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .global-search input {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+:root[data-theme="dark"] .global-search input::placeholder {
+  color: #89877c !important;
+}
+
+:root[data-theme="dark"] .icon-button:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* ---------------------------------------------------------
+   GLOBAL TYPOGRAPHY
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .page-heading h2,
+:root[data-theme="dark"] .page-heading h3,
+:root[data-theme="dark"] .page-heading strong {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .page-heading p {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .page-heading .eyebrow,
+:root[data-theme="dark"] .eyebrow {
+  color: var(--gold) !important;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .button,
+:root[data-theme="dark"] .button-primary,
+:root[data-theme="dark"] .journal-submit,
+:root[data-theme="dark"] .history-primary-button,
+:root[data-theme="dark"] .calendar-primary-button {
+  color: #171713 !important;
+  background: linear-gradient(145deg, #e0c990, #b89b5e) !important;
+  border-color: rgba(225, 204, 151, 0.35) !important;
+  box-shadow:
+    0 7px 16px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+}
+
+:root[data-theme="dark"] .button:hover,
+:root[data-theme="dark"] .button-primary:hover,
+:root[data-theme="dark"] .journal-submit:hover,
+:root[data-theme="dark"] .history-primary-button:hover,
+:root[data-theme="dark"] .calendar-primary-button:hover {
+  color: #171713 !important;
+  background: linear-gradient(145deg, #ead8a9, #c9ad70) !important;
+}
+
+:root[data-theme="dark"] .button-secondary,
+:root[data-theme="dark"] .journal-reset,
+:root[data-theme="dark"] .history-clear-button,
+:root[data-theme="dark"] .history-view-button,
+:root[data-theme="dark"] .calendar-secondary-button,
+:root[data-theme="dark"] .calendar-today-button {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .button-secondary:hover,
+:root[data-theme="dark"] .journal-reset:hover,
+:root[data-theme="dark"] .history-clear-button:hover,
+:root[data-theme="dark"] .history-view-button:hover,
+:root[data-theme="dark"] .calendar-secondary-button:hover,
+:root[data-theme="dark"] .calendar-today-button:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .delete-trade-button,
+:root[data-theme="dark"] .history-primary-button.delete-trade-button {
+  color: #fff !important;
+  background: linear-gradient(145deg, #bd514b, #87332f) !important;
+}
+
+/* ---------------------------------------------------------
+   PANELS AND CARDS
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .journal-section,
+:root[data-theme="dark"] .journal-count,
+:root[data-theme="dark"] .journal-calculations,
+:root[data-theme="dark"] .saved-trade,
+:root[data-theme="dark"] .smc-score-panel,
+:root[data-theme="dark"] .history-count,
+:root[data-theme="dark"] .history-toolbar,
+:root[data-theme="dark"] .history-filters,
+:root[data-theme="dark"] .history-table-wrapper,
+:root[data-theme="dark"] .history-empty,
+:root[data-theme="dark"] .calendar-panel,
+:root[data-theme="dark"] .calendar-selection-panel,
+:root[data-theme="dark"] .calendar-stat-card,
+:root[data-theme="dark"] .screenshot-gallery-toolbar,
+:root[data-theme="dark"] .screenshot-summary-card,
+:root[data-theme="dark"] .screenshot-group,
+:root[data-theme="dark"] .screenshot-card,
+:root[data-theme="dark"] .risk-panel,
+:root[data-theme="dark"] .analytics-panel {
+  color: var(--text) !important;
+  background: rgba(36, 37, 31, 0.88) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--glass-shadow) !important;
+
+  backdrop-filter: blur(24px) saturate(115%);
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+}
+
+:root[data-theme="dark"] .panel-heading h2,
+:root[data-theme="dark"] .panel-heading p,
+:root[data-theme="dark"] .panel-heading strong {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .panel-heading p {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .calendar-stat-card {
+  background: linear-gradient(
+    145deg,
+    rgba(48, 49, 41, 0.95),
+    rgba(34, 35, 29, 0.95)
+  ) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .stat-card:hover,
+:root[data-theme="dark"] .calendar-stat-card:hover {
+  background: #303129 !important;
+}
+
+:root[data-theme="dark"] .stat-label,
+:root[data-theme="dark"] .stat-bottom,
+:root[data-theme="dark"] .stat-muted {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .stat-value {
+  color: #f5f0e3 !important;
+}
+
+:root[data-theme="dark"] .stat-icon {
+  color: var(--gold) !important;
+  background: rgba(213, 185, 121, 0.10) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------
+   INPUTS AND FORMS
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .journal-field input,
+:root[data-theme="dark"] .journal-field select,
+:root[data-theme="dark"] .journal-field textarea,
+:root[data-theme="dark"] .history-search input,
+:root[data-theme="dark"] .history-filters input,
+:root[data-theme="dark"] .history-filters select {
+  color: #f1efe7 !important;
+  background: rgba(22, 23, 19, 0.88) !important;
+  border-color: rgba(235, 229, 208, 0.15) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.20) !important;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #89877c !important;
+}
+
+:root[data-theme="dark"] input:focus,
+:root[data-theme="dark"] select:focus,
+:root[data-theme="dark"] textarea:focus {
+  color: #fff !important;
+  background: #20211c !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(213, 185, 121, 0.13) !important;
+}
+
+:root[data-theme="dark"] select option {
+  color: #f1efe7;
+  background: #252620;
+}
+
+/* ---------------------------------------------------------
+   TRADE JOURNAL
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .journal-workspace {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .journal-intro h1,
+:root[data-theme="dark"] .journal-intro h2,
+:root[data-theme="dark"] .journal-section h2,
+:root[data-theme="dark"] .journal-section h3,
+:root[data-theme="dark"] .smc-score-header strong,
+:root[data-theme="dark"] .smc-score-number {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .journal-intro p,
+:root[data-theme="dark"] .journal-field label,
+:root[data-theme="dark"] .journal-field > span,
+:root[data-theme="dark"] .journal-section p,
+:root[data-theme="dark"] .smc-score-summary,
+:root[data-theme="dark"] .smc-score-disclaimer {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .journal-kicker {
+  color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .journal-calculations,
+:root[data-theme="dark"] .saved-trade,
+:root[data-theme="dark"] .smc-score-panel {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .journal-count strong,
+:root[data-theme="dark"] .saved-trade strong {
+  color: var(--text-h) !important;
+}
+
+/* ---------------------------------------------------------
+   TRADE HISTORY
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .trade-history {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .history-heading h2,
+:root[data-theme="dark"] .history-results-heading h3,
+:root[data-theme="dark"] .history-modal-header h2,
+:root[data-theme="dark"] .history-empty h3,
+:root[data-theme="dark"] .detail-section h3 {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .history-heading p,
+:root[data-theme="dark"] .history-results-heading p,
+:root[data-theme="dark"] .history-modal-header p,
+:root[data-theme="dark"] .history-empty p,
+:root[data-theme="dark"] .detail-item span {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .history-eyebrow {
+  color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-toolbar,
+:root[data-theme="dark"] .trade-history .history-filters,
+:root[data-theme="dark"] .trade-history .history-table-wrapper,
+:root[data-theme="dark"] .trade-history .history-count,
+:root[data-theme="dark"] .trade-history .history-empty {
+  color: var(--text) !important;
+  background: rgba(36, 37, 31, 0.88) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-table th {
+  color: #d5c99f !important;
+  background: #303129 !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-table td {
+  color: #e5e2d8 !important;
+  border-bottom-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-result {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-view-button {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-modal {
+  color: var(--text) !important;
+  background: rgba(34, 35, 29, 0.98) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55) !important;
+}
+
+:root[data-theme="dark"] .trade-history .history-modal-header,
+:root[data-theme="dark"] .trade-history .history-modal-footer {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trade-history .detail-item {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .trade-history .detail-item strong {
+  color: var(--text-h) !important;
+}
+
+/* ---------------------------------------------------------
+   SCREENSHOT GALLERY AND LIGHTBOX
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .screenshot-gallery {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .screenshot-gallery-toolbar,
+:root[data-theme="dark"] .screenshot-summary-card,
+:root[data-theme="dark"] .screenshot-group,
+:root[data-theme="dark"] .screenshot-card,
+:root[data-theme="dark"] .history-screenshot-card {
+  color: var(--text) !important;
+  background: rgba(36, 37, 31, 0.90) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .history-screenshot-card img {
+  background: #303129 !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .history-screenshot-number {
+  color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .history-screenshot-caption {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .history-screenshot-open {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .history-image-lightbox {
+  background: rgba(0, 0, 0, 0.90) !important;
+}
+
+:root[data-theme="dark"] .history-image-lightbox-content {
+  background: #252620 !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .history-image-lightbox-header,
+:root[data-theme="dark"] .history-image-lightbox-header button {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .history-image-lightbox-header span {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .history-image-lightbox-header button {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: var(--border) !important;
+}
+
+/* ---------------------------------------------------------
+   TRADING CALENDAR
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .trading-calendar {
+  --cal-bg: #1d1e19;
+  --cal-surface: rgba(37, 38, 32, 0.90);
+  --cal-surface-hover: #34352d;
+  --cal-border: rgba(235, 229, 208, 0.12);
+  --cal-text: #f1efe7;
+  --cal-muted: #a5a397;
+  --cal-gold: #d5b979;
+  --cal-green: #68bd91;
+  --cal-red: #e17d78;
+  --cal-yellow: #d5b979;
+  --cal-blue: #8ba9d1;
+
+  color: var(--cal-text) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-page-heading h2,
+:root[data-theme="dark"] .trading-calendar .calendar-toolbar h3,
+:root[data-theme="dark"] .trading-calendar .calendar-selection-heading h3,
+:root[data-theme="dark"] .trading-calendar .calendar-modal-header h2,
+:root[data-theme="dark"] .trading-calendar .calendar-detail-section h3 {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-page-heading p,
+:root[data-theme="dark"] .trading-calendar .calendar-selection-heading p {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-eyebrow {
+  color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-panel,
+:root[data-theme="dark"] .trading-calendar .calendar-selection-panel,
+:root[data-theme="dark"] .trading-calendar .calendar-stat-card {
+  color: var(--text) !important;
+  background: rgba(36, 37, 31, 0.90) !important;
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-stat-card > span,
+:root[data-theme="dark"] .trading-calendar .calendar-stat-card small {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-stat-card strong {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-legend {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-legend span,
+:root[data-theme="dark"] .trading-calendar .calendar-weekday {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-profit {
+  background: rgba(76, 176, 119, 0.12) !important;
+  border-color: rgba(104, 189, 145, 0.25) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-loss {
+  background: rgba(213, 83, 77, 0.12) !important;
+  border-color: rgba(225, 125, 120, 0.25) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-breakeven {
+  background: rgba(213, 185, 121, 0.10) !important;
+  border-color: rgba(213, 185, 121, 0.25) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-pending {
+  background: rgba(94, 133, 184, 0.12) !important;
+  border-color: rgba(139, 169, 209, 0.25) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-number,
+:root[data-theme="dark"] .trading-calendar .calendar-day-content strong {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-today .calendar-day-number {
+  color: #171713 !important;
+  background: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-trade-count {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-day-content span,
+:root[data-theme="dark"] .trading-calendar .calendar-no-trades,
+:root[data-theme="dark"] .trading-calendar .calendar-daily-summary span,
+:root[data-theme="dark"] .trading-calendar .calendar-trade-meta,
+:root[data-theme="dark"] .trading-calendar .calendar-detail-item span {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-month-controls button {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-month-controls button:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--gold) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-daily-summary > div,
+:root[data-theme="dark"] .trading-calendar .calendar-trade-card,
+:root[data-theme="dark"] .trading-calendar .calendar-detail-item {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-daily-summary strong,
+:root[data-theme="dark"] .trading-calendar .calendar-trade-instrument,
+:root[data-theme="dark"] .trading-calendar .calendar-detail-item strong {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-empty-day {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border-color: rgba(213, 185, 121, 0.30) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-empty-day h4 {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-empty-day p,
+:root[data-theme="dark"] .trading-calendar .calendar-footer-note {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-footer-note {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-modal-backdrop {
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-trade-modal {
+  color: var(--text) !important;
+  background: #252620 !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-modal-header,
+:root[data-theme="dark"] .trading-calendar .calendar-modal-footer {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .trading-calendar .calendar-modal-header p {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   ANALYTICS AND RISK
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .analytics,
+:root[data-theme="dark"] .analytics-page,
+:root[data-theme="dark"] .analytics-workspace,
+:root[data-theme="dark"] .risk-analysis,
+:root[data-theme="dark"] .risk-analysis-page,
+:root[data-theme="dark"] .risk-workspace {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] .analytics-page [class*="card"],
+:root[data-theme="dark"] .analytics-page [class*="panel"],
+:root[data-theme="dark"] .analytics-workspace [class*="card"],
+:root[data-theme="dark"] .analytics-workspace [class*="panel"],
+:root[data-theme="dark"] .risk-analysis-page [class*="card"],
+:root[data-theme="dark"] .risk-analysis-page [class*="panel"],
+:root[data-theme="dark"] .risk-workspace [class*="card"],
+:root[data-theme="dark"] .risk-workspace [class*="panel"] {
+  color: var(--text) !important;
+  background-color: rgba(36, 37, 31, 0.90) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+:root[data-theme="dark"] .analytics-page h1,
+:root[data-theme="dark"] .analytics-page h2,
+:root[data-theme="dark"] .analytics-page h3,
+:root[data-theme="dark"] .analytics-workspace h1,
+:root[data-theme="dark"] .analytics-workspace h2,
+:root[data-theme="dark"] .analytics-workspace h3,
+:root[data-theme="dark"] .risk-analysis-page h1,
+:root[data-theme="dark"] .risk-analysis-page h2,
+:root[data-theme="dark"] .risk-analysis-page h3,
+:root[data-theme="dark"] .risk-workspace h1,
+:root[data-theme="dark"] .risk-workspace h2,
+:root[data-theme="dark"] .risk-workspace h3 {
+  color: var(--text-h) !important;
+}
+
+:root[data-theme="dark"] .analytics-page p,
+:root[data-theme="dark"] .analytics-workspace p,
+:root[data-theme="dark"] .risk-analysis-page p,
+:root[data-theme="dark"] .risk-workspace p {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   TABLES
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] table {
+  color: var(--text) !important;
+}
+
+:root[data-theme="dark"] thead th {
+  color: #d5c99f !important;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme="dark"] tbody td {
+  color: #e5e2d8 !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] tbody tr:hover {
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* ---------------------------------------------------------
+   SCROLLBARS
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] * {
+  scrollbar-color: rgba(213, 185, 121, 0.35) transparent;
+}
+
+:root[data-theme="dark"] *::-webkit-scrollbar-thumb {
+  background: rgba(213, 185, 121, 0.28);
+  background-clip: padding-box;
+}
+
+:root[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 185, 121, 0.48);
+  background-clip: padding-box;
+}
+
+/* ---------------------------------------------------------
+   STATUS COLOURS
+   Keep profit/loss meaning consistent in both themes.
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] .profit,
+:root[data-theme="dark"] .positive,
+:root[data-theme="dark"] .text-profit,
+:root[data-theme="dark"] .text-positive {
+  color: var(--green) !important;
+}
+
+:root[data-theme="dark"] .loss,
+:root[data-theme="dark"] .negative,
+:root[data-theme="dark"] .text-loss,
+:root[data-theme="dark"] .text-negative {
+  color: var(--red) !important;
+}
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------------------- */
+
+:root[data-theme="dark"] button:focus-visible,
+:root[data-theme="dark"] input:focus-visible,
+:root[data-theme="dark"] select:focus-visible,
+:root[data-theme="dark"] textarea:focus-visible {
+  outline-color: var(--gold) !important;
+}

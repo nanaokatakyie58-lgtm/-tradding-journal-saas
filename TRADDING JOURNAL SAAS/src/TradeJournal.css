@@ -1,0 +1,491 @@
+.journal-workspace {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  color: var(--text);
+}
+
+.journal-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.journal-kicker {
+  color: #42d6a4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.journal-intro h2 {
+  margin: 8px 0;
+  font-size: clamp(23px, 3vw, 30px);
+}
+
+.journal-intro p,
+.journal-help {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.journal-count {
+  display: grid;
+  gap: 4px;
+  min-width: 115px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.journal-count strong {
+  font-size: 25px;
+}
+
+.journal-count span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.journal-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.journal-message button,
+.saved-trade button {
+  cursor: pointer;
+  color: #42d6a4;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+}
+
+.journal-form {
+  display: grid;
+  gap: 20px;
+}
+
+.journal-section {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 25px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.journal-section h3 {
+  margin: 0 0 22px;
+  font-size: 16px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.journal-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.journal-field > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.journal-field input,
+.journal-field select,
+.journal-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 13px;
+
+  color: var(--text);
+  background: var(--input, var(--panel));
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 13px;
+
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.journal-field input:focus,
+.journal-field select:focus,
+.journal-field textarea:focus {
+  border-color: #42d6a4;
+  box-shadow: 0 0 0 3px rgba(66, 214, 164, 0.12);
+}
+
+.journal-field textarea {
+  resize: vertical;
+}
+
+.journal-calculations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.journal-calculations > div {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+
+  background: var(--input, var(--panel));
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.journal-calculations span {
+  color: var(--text-secondary, var(--text));
+  font-size: 11px;
+}
+
+.journal-calculations strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+
+.journal-help {
+  margin-bottom: 0;
+}
+
+.journal-submit {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.journal-reset,
+.journal-save {
+  padding: 12px 20px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.journal-reset:hover,
+.journal-save:hover {
+  transform: translateY(-1px);
+}
+
+.journal-reset {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.journal-save {
+  color: #071a14;
+  background: #42d6a4;
+  border: 1px solid #42d6a4;
+}
+
+.saved-trade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.saved-trade > div {
+  display: grid;
+  gap: 6px;
+}
+
+.saved-trade strong {
+  font-size: 13px;
+}
+
+.saved-trade span {
+  color: var(--muted);
+  font-size: 12px;
+}
+/* ========================================
+   SMC QUALITY SCORE
+======================================== */
+
+.smc-score-panel {
+  --smc-accent: #42d6a4;
+
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  display: grid;
+  gap: 20px;
+}
+
+.smc-score-strong {
+  --smc-accent: #42d6a4;
+}
+
+.smc-score-moderate {
+  --smc-accent: #e6b65c;
+}
+
+.smc-score-weak {
+  --smc-accent: #ed7b7b;
+}
+
+.smc-score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.smc-score-header > div:first-child {
+  min-width: 0;
+}
+
+.smc-score-kicker {
+  color: var(--smc-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.smc-score-header h3 {
+  margin: 9px 0;
+  font-size: clamp(20px, 2.5vw, 25px);
+}
+
+.smc-score-header p {
+  max-width: 580px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.smc-score-number {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.smc-score-number strong {
+  color: var(--smc-accent);
+  font-size: clamp(38px, 6vw, 52px);
+  line-height: 1;
+  font-weight: 800;
+}
+
+.smc-score-number span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.smc-score-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: var(--input, var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 99px;
+}
+
+.smc-score-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--smc-accent);
+  transition: width 250ms ease;
+}
+
+.smc-score-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.smc-score-summary strong {
+  color: var(--smc-accent);
+  font-size: 13px;
+}
+
+.smc-score-summary > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.smc-score-checklist {
+  display: grid;
+  gap: 10px;
+}
+
+.smc-score-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--input, var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 180ms ease;
+}
+
+.smc-score-item-earned {
+  border-color: rgba(66, 214, 164, 0.35);
+}
+
+.smc-score-item-missed {
+  border-color: rgba(237, 123, 123, 0.25);
+}
+
+.smc-score-item-unassessed {
+  border-style: dashed;
+}
+
+.smc-score-item-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  color: var(--smc-accent);
+  background: color-mix(in srgb, var(--smc-accent) 12%, transparent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.smc-score-item-missed .smc-score-item-icon {
+  color: #ed7b7b;
+  background: rgba(237, 123, 123, 0.1);
+}
+
+.smc-score-item-unassessed .smc-score-item-icon {
+  color: var(--muted);
+  background: var(--panel);
+}
+
+.smc-score-item-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.smc-score-item-copy strong {
+  font-size: 13px;
+}
+
+.smc-score-item-copy > span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.smc-score-item-points {
+  white-space: nowrap;
+  color: var(--smc-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.smc-score-item-missed .smc-score-item-points {
+  color: #ed7b7b;
+}
+
+.smc-score-item-unassessed .smc-score-item-points {
+  color: var(--muted);
+}
+
+.smc-score-disclaimer {
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .smc-score-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .smc-score-number {
+    align-self: flex-start;
+  }
+
+  .smc-score-item {
+    grid-template-columns: 29px minmax(0, 1fr);
+  }
+
+  .smc-score-item-points {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smc-score-fill,
+  .smc-score-item {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .journal-calculations {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-intro {
+    align-items: flex-start;
+  }
+
+  .journal-count {
+    min-width: 90px;
+  }
+
+  .saved-trade {
+    align-items: flex-start;
+  }
+
+  .journal-submit > button {
+    flex: 1;
+  }
+}
