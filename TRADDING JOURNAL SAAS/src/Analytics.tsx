@@ -3,7 +3,7 @@ import type { CSSProperties } from "react"
 import type { JournalTrade } from "./TradeJournal"
 import { loadTrades, subscribeToTradeUpdates } from "./tradeStorage"
 import SetupPerformanceRanking from "./SetupPerformanceRanking"
-import "./Analytics.css"
+import "./analytics.css"
 
 type Outcome = "Win" | "Loss" | "Breakeven" | "Open"
 type Range = "7D" | "30D" | "90D" | "ALL"
