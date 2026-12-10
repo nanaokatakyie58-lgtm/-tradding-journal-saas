@@ -1,0 +1,11 @@
+# The Vite app lives in a subdirectory, so builds run from there.
+[build]
+  base = "TRADDING JOURNAL SAAS"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+# Single-page app fallback so client-side routes resolve to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
